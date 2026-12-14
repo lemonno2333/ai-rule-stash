@@ -18,3 +18,5 @@ include:
   # Sift payment anti-fraud (exact replacement for DOMAIN-KEYWORD,sift)
   - DOMAIN-SUFFIX,sift.com
   - DOMAIN-SUFFIX,siftscience.com
+  # Datadog log ingestion endpoint for Anthropic / Claude Code (replaces DOMAIN-KEYWORD,datadog)
+  - DOMAIN,http-intake.logs.us5.datadoghq.com

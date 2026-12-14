@@ -26,3 +26,5 @@ include:
   - DOMAIN-SUFFIX,revenuecat.com
   - DOMAIN-SUFFIX,statsig.com
   - DOMAIN-SUFFIX,webpubsub.azure.com
+  # Azure OpenAI endpoint (replaces DOMAIN-KEYWORD,openai)
+  - DOMAIN-SUFFIX,openai.azure.com

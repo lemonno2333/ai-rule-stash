@@ -1,7 +1,7 @@
 # Name: OpenAI
 # Description: OpenAI / ChatGPT services (curated for Stash iOS)
 # Upstream: https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/stash/openai.list
-# Total: 41
+# Total: 42
 payload:
 - DOMAIN,browser-intake-datadoghq.com
 - DOMAIN,cdn.auth0.com
@@ -24,6 +24,7 @@ payload:
 - DOMAIN-SUFFIX,oaistatic.com
 - DOMAIN-SUFFIX,oaistatsig.com
 - DOMAIN-SUFFIX,oaiusercontent.com
+- DOMAIN-SUFFIX,openai.azure.com
 - DOMAIN-SUFFIX,openai.com
 - DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net
 - DOMAIN-SUFFIX,openai.org
