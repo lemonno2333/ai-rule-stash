@@ -1,0 +1,28 @@
+name: OpenAI
+description: OpenAI / ChatGPT services (curated for Stash iOS)
+upstream: https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/stash/openai.list
+exclude_types:
+  - PROCESS-NAME
+  - DOMAIN-REGEX
+exclude:
+  # Stale / misclassified / dead domains
+  - DOMAIN-SUFFIX,ai.com
+  - DOMAIN-SUFFIX,identrust.com
+  - DOMAIN-SUFFIX,observeit.net
+  # Overbroad third-party domains (auth0.com would hijack anthropic.auth0.com)
+  - DOMAIN-SUFFIX,auth0.com
+  - DOMAIN-SUFFIX,algolia.net
+  - DOMAIN-SUFFIX,launchdarkly.com
+  - DOMAIN-SUFFIX,segment.io
+  - DOMAIN,static.cloudflareinsights.com
+  - DOMAIN-KEYWORD,openai
+include:
+  # Exact OpenAI Auth0 endpoints (replacement for auth0.com)
+  - DOMAIN,openai.auth0.com
+  - DOMAIN,cdn.auth0.com
+  - DOMAIN,openai.qualtrics.com
+  # ChatGPT voice, iOS billing, feature flags, realtime
+  - DOMAIN-SUFFIX,livekit.cloud
+  - DOMAIN-SUFFIX,revenuecat.com
+  - DOMAIN-SUFFIX,statsig.com
+  - DOMAIN-SUFFIX,webpubsub.azure.com

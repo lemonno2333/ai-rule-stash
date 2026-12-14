@@ -1,0 +1,10 @@
+name: Gemini
+description: Google AI / Gemini / AI Studio / NotebookLM / Antigravity services (curated for Stash iOS)
+upstream: https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/stash/google-ai.list
+exclude_types:
+  - PROCESS-NAME
+  - DOMAIN-REGEX
+exclude: []
+include:
+  - DOMAIN,signaler-pa.clients6.google.com
+  - DOMAIN,waa-pa.clients6.google.com

@@ -1,0 +1,20 @@
+name: Claude
+description: Anthropic / Claude AI services (curated for Stash iOS)
+upstream: https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/stash/anthropic.list
+exclude_types:
+  - PROCESS-NAME
+  - DOMAIN-REGEX
+exclude:
+  # Overbroad keywords replaced by exact domains
+  - DOMAIN-KEYWORD,datadog
+  - DOMAIN-KEYWORD,sentry
+  - DOMAIN-KEYWORD,sift
+  # Shared Google Cloud Storage domain used by many non-Anthropic sites
+  - DOMAIN,storage.googleapis.com
+include:
+  # Persona KYC identity verification
+  - DOMAIN-SUFFIX,withpersona.com
+  - DOMAIN-SUFFIX,frompersona.com
+  # Sift payment anti-fraud (exact replacement for DOMAIN-KEYWORD,sift)
+  - DOMAIN-SUFFIX,sift.com
+  - DOMAIN-SUFFIX,siftscience.com

@@ -1,0 +1,40 @@
+name: Sync Upstream AI Rules
+
+on:
+  schedule:
+    # Daily at 04:00 UTC+8 (20:00 UTC), after VPSDance daily sync
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build curated rulesets
+        run: python scripts/build.py
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet rules/ && [ -z "$(git ls-files --others --exclude-standard rules/)" ]; then
+            echo "No rule changes detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rules/
+          git commit -m "chore: sync upstream AI rules"
+          git push
