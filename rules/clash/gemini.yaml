@@ -1,7 +1,7 @@
 # Name: Gemini
 # Description: Google AI / Gemini / AI Studio / NotebookLM / Antigravity services (curated for Stash iOS)
 # Upstream: https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/stash/google-ai.list
-# Total: 59
+# Total: 60
 payload:
 - DOMAIN,aicode.clients.google.com
 - DOMAIN,aicode.clients6.google.com
@@ -40,6 +40,7 @@ payload:
 - DOMAIN-SUFFIX,deepmind.google
 - DOMAIN-SUFFIX,flow.google
 - DOMAIN-SUFFIX,flow.google.com
+- DOMAIN-SUFFIX,g.ai
 - DOMAIN-SUFFIX,geller-pa.googleapis.com
 - DOMAIN-SUFFIX,gemini.google
 - DOMAIN-SUFFIX,gemini.google.com
